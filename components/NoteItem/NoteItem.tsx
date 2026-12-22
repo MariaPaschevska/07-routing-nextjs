@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Note } from "@/types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteNote } from "@/lib/api";
+import { deleteNote } from "@/lib/api/notes";
 import css from "./NoteItem.module.css";
 
 type Props = {
