@@ -11,17 +11,22 @@ import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import NoteList from "@/components/NoteList/NoteList";
 import { fetchNotes } from "@/lib/api";
+import type { NoteTag } from "@/types/note";
 
 const PER_PAGE = 12;
 
-export default function NotesClient() {
+type Props = {
+  tag?: NoteTag;
+};
+
+export default function NotesClient({ tag }: Props) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isSuccess } = useQuery({
-    queryKey: ["notes", page, search],
-    queryFn: () => fetchNotes({ page, perPage: PER_PAGE, search }),
+    queryKey: ["notes", tag ?? "all", page, search],
+    queryFn: () => fetchNotes({ page, perPage: PER_PAGE, search, tag }),
     placeholderData: keepPreviousData,
     throwOnError: true,
   });
